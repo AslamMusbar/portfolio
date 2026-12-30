@@ -58,8 +58,8 @@
     <!-- Tpm Service Area Start -->
     <section class="service-area tmp-section-gap">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="row justify-content-center service-grid">
+                <div class="col-lg-3 col-md-4 col-6">
                     <div class="service-card-v1 tmp-scroll-trigger tmp-fade-in animation-order-1 tmp-link-animation">
                         <div class="service-card-icon">
                             <i class="fa-light fa-pen-ruler"></i>
@@ -68,7 +68,7 @@
                         <p class="service-para">10 Projects</p>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="col-lg-3 col-md-4 col-6">
                     <div class="service-card-v1 tmp-scroll-trigger tmp-fade-in animation-order-2 tmp-link-animation">
                         <div class="service-card-icon">
                             <i class="fa-light fa-bezier-curve"></i>
@@ -77,7 +77,7 @@
                         <p class="service-para">10 Projects</p>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="col-lg-3 col-md-4 col-6">
                     <div class="service-card-v1 tmp-scroll-trigger tmp-fade-in animation-order-3 tmp-link-animation">
                         <div class="service-card-icon">
                             <i class="fa-light fa-lightbulb"></i>
@@ -86,7 +86,7 @@
                         <p class="service-para">10 Projects</p>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="col-lg-3 col-md-4 col-6">
                     <div class="service-card-v1 tmp-scroll-trigger tmp-fade-in animation-order-4 tmp-link-animation">
                         <div class="service-card-icon">
                             <i class="fa-light fa-envelope"></i>
@@ -104,7 +104,7 @@
     <!-- Tpm Counter Area Start -->
     <section class="counter-area">
         <div class="container">
-            <div class="row g-5">
+            <div class="row g-5 m-carousel stat-carousel" data-m-carousel data-interval="4200">
                 <div class="col-12 col-lg-6 col-xl-6 col-xxl-6">
                     <div class="year-of-expariance-wrapper bg-blur-style-one tmp-scroll-trigger tmp-fade-in animation-order-1">
                         <div class="year-expariance-wrap">
@@ -169,7 +169,7 @@
     <!-- tmp skill area start -->
     <div class="tmp-skill-area tmp-section-gapTop">
         <div class="container">
-            <div class="row g-5">
+            <div class="row g-5 m-carousel skill-carousel" data-m-carousel data-interval="4200">
                 <div class="col-lg-6">
                     <div class="progress-wrapper">
                         <div class="content">
@@ -331,34 +331,96 @@
                     I’m driven by building technology that solves real-world problems.</p>
             </div>
 
-            <div class="experiences-wrapper">
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="experiences-wrap-left-content">
-                            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Experiences <span><img
-                            src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span></h2>
+            <!-- Experience Timeline Start -->
+            <div class="exp-timeline-area">
+                <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Experiences <span><img
+                        src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span></h2>
 
-                            <div class="experience-content tmp-scroll-trigger tmp-fade-in animation-order-1">
-                                <p class="ex-subtitle">experience</p>
-                                <h2 class="ex-name"><a href="https://thaagam.org/">Thaagam Foundation (2 Years)</a></h2>
-                                <h3 class="ex-title">Full Stack Developer</h3>
-                                <p class="ex-para">Contributed to the end-to-end development of donation platforms, volunteer systems, and campaign pages. Implemented features such as cause recommendations, dynamic content rendering, and secure form handling using Django, Python, HTML, CSS, and JavaScript. Focused on improving user experience and backend efficiency to support real-time donation tracking and campaign management.</p>
+                <div class="exp-timeline" data-exp-timeline>
+                    <span class="exp-timeline__line" aria-hidden="true"><span class="exp-timeline__progress"></span></span>
+
+                    <!-- Corent Technologies -->
+                    <article class="exp-item exp-item--current" data-exp-reveal>
+                        <span class="exp-item__dot" aria-hidden="true"></span>
+                        <div class="exp-card">
+                            <div class="exp-card__body">
+                                <div class="exp-card__head">
+                                    <a class="exp-card__logo" href="https://www.corenttech.com/" target="_blank" rel="noopener">
+                                        <img src="{% static 'assets/images/a_mine/corent/corent-logo.png' %}" alt="Corent Technologies logo">
+                                    </a>
+                                    <div class="exp-card__meta">
+                                        <span class="exp-card__badge"><span class="exp-card__pulse"></span>Current</span>
+                                        <span class="exp-card__period">Aug 2026 – Present</span>
+                                    </div>
+                                </div>
+                                <h3 class="exp-card__company"><a href="https://www.corenttech.com/" target="_blank" rel="noopener">Corent Technologies</a></h3>
+                                <p class="exp-card__role">Software Engineer</p>
+                                <ul class="exp-card__points">
+                                    <li>Independently building an enterprise CRM platform from scratch, owning its architecture, database design, full-stack development, and deployment.</li>
+                                    <li>Developing Salesforce-inspired workflows for account, lead, and opportunity management.</li>
+                                    <li>Designed MySQL 8 schemas with secure access through RBAC, JWT, Google SSO, and API key authentication.</li>
+                                    <li>Integrated SMTP email notifications and configured Nginx as a reverse proxy for production.</li>
+                                </ul>
+                                <ul class="exp-card__tags">
+                                    <li>Python</li>
+                                    <li>FastAPI</li>
+                                    <li>React.js</li>
+                                    <li>TypeScript</li>
+                                    <li>MySQL 8</li>
+                                    <li>JWT &amp; SSO</li>
+                                    <li>Nginx</li>
+                                </ul>
                             </div>
+                            <a class="exp-card__media" href="https://www.corenttech.com/" target="_blank" rel="noopener">
+                                <img src="{% static 'assets/images/a_mine/corent/corent-crm.png' %}" alt="Corent CRM sign-in page" loading="lazy">
+                                <span class="exp-card__visit">Visit corenttech.com &#8599;</span>
+                            </a>
+                        </div>
+                    </article>
 
+                    <!-- Thaagam Foundation -->
+                    <article class="exp-item" data-exp-reveal>
+                        <span class="exp-item__dot" aria-hidden="true"></span>
+                        <div class="exp-card">
+                            <div class="exp-card__body">
+                                <div class="exp-card__head">
+                                    <a class="exp-card__logo" href="https://thaagam.org/" target="_blank" rel="noopener">
+                                        <img src="{% static 'assets/images/a_mine/THAAGAMLOGO.png' %}" alt="Thaagam Foundation logo">
+                                    </a>
+                                    <div class="exp-card__meta">
+                                        <span class="exp-card__period">May 2024 – Aug 2026</span>
+                                    </div>
+                                </div>
+                                <h3 class="exp-card__company"><a href="https://thaagam.org/" target="_blank" rel="noopener">Thaagam Foundation</a></h3>
+                                <p class="exp-card__role">Full Stack Developer</p>
+                                <ul class="exp-card__points">
+                                    <li>Contributed to the end-to-end development of donation platforms, volunteer systems, and campaign pages.</li>
+                                    <li>Implemented cause recommendations, dynamic content rendering, and secure form handling.</li>
+                                    <li>Improved user experience and backend efficiency for real-time donation tracking and campaign management.</li>
+                                </ul>
+                                <ul class="exp-card__tags">
+                                    <li>Python</li>
+                                    <li>Django</li>
+                                    <li>PostgreSQL</li>
+                                    <li>JavaScript</li>
+                                    <li>HTML &amp; CSS</li>
+                                    <li>Razorpay</li>
+                                </ul>
+                            </div>
+                            <a class="exp-card__media" href="https://thaagam.org/" target="_blank" rel="noopener">
+                                <img src="{% static 'assets/images/a_mine/img_1.png' %}" alt="Thaagam Foundation website" loading="lazy">
+                                <span class="exp-card__visit">Visit thaagam.org &#8599;</span>
+                            </a>
                         </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="experiences-wrap-right-content">
-                            <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{% static 'assets/images/a_mine/img_1.png' %}" alt="expert-img">
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
+            <!-- Experience Timeline End -->
 
             <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Education <span><img
                         src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span>
             </h2>
-            <div class="row g-5">
+            <div class="row g-5 m-carousel edu-carousel" data-m-carousel data-interval="3600">
                 <div class="col-lg-6 col-sm-6">
                     <div class="education-experience-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
                         <h4 class="edu-sub-title">M.Sc (Computer Science)</h4>
@@ -398,42 +460,42 @@
         <div class="container">
             <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Live Domains <span><img
                     src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span></h2>
-            <div class="row justify-content-center">
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+            <div class="row justify-content-center domain-grid">
+                <div class="col-xl-3 col-lg-3 col-md-3 col-6">
                     <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-1">
                         <a href="https://thaagam.org/">
                         <img src="{% static 'assets/images/a_mine/THAAGAMLOGO.png' %}" alt="Aslam - Personal Portfolio HTML Template" style=""></a>
                     </div>
                 </div>
-<!--                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">-->
+<!--                <div class="col-xl-3 col-lg-3 col-md-3 col-6">-->
 <!--                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-2">-->
 <!--                        <img src="{% static 'assets/images/our-supported-company/company-logo-2.svg' %}" alt="Aslam - Personal Portfolio HTML Template">-->
 <!--                    </div>-->
 <!--                </div>-->
-<!--                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">-->
+<!--                <div class="col-xl-3 col-lg-3 col-md-3 col-6">-->
 <!--                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-3">-->
 <!--                        <img src="{% static 'assets/images/our-supported-company/company-logo-3.svg' %}" alt="Aslam - Personal Portfolio HTML Template">-->
 <!--                    </div>-->
 <!--                </div>-->
-<!--                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">-->
+<!--                <div class="col-xl-3 col-lg-3 col-md-3 col-6">-->
 <!--                    <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-4">-->
 <!--                        <img src="{% static 'assets/images/our-supported-company/company-logo-4.svg' %}" alt="Aslam - Personal Portfolio HTML Template">-->
 <!--                    </div>-->
 <!--                </div>-->
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                <div class="col-xl-3 col-lg-3 col-md-3 col-6">
                     <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-5">
                         <a href="https://acustomsong.com/">
                         <img src="{% static 'assets/images/a_mine/custom-logo.png' %}" alt="Aslam - Personal Portfolio HTML Template"></a>
                     </div>
                 </div>
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                <div class="col-xl-3 col-lg-3 col-md-3 col-6">
                     <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-6">
                         <a href="https://m7corporation.tech/">
                         <img src="{% static 'assets/images/a_mine/m7-logo.jpg' %}" alt="Aslam - Personal Portfolio HTML Template">
                         </a>
                     </div>
                 </div>
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                <div class="col-xl-3 col-lg-3 col-md-3 col-6">
                     <div class="support-company-logo tmp-scroll-trigger tmp-fade-in animation-order-7">
                         <a href="https://nightshelter.gccservices.in/">
                         <img src="{% static 'assets/images/a_mine/gcc_logo.png' %}" alt="Aslam - Personal Portfolio HTML Template">
