@@ -268,6 +268,49 @@
 }
 
 /*===============================
+  Equal spacing between homepage sections
+  ===============================*/
+:root {
+  --section-space: 100px;
+}
+@media only screen and (max-width: 991px) {
+  :root {
+    --section-space: 80px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  :root {
+    --section-space: 60px;
+  }
+}
+.service-area.tmp-section-gap,
+.counter-area,
+.tmp-skill-area.tmp-section-gapTop,
+.education-experience.tmp-section-gapTop,
+.our-supported-company-area.tmp-section-gapTop,
+.get-in-touch-area.tmp-section-gapTop {
+  padding-top: var(--section-space);
+  padding-bottom: 0;
+}
+/* Last section before the footer gets the same space below it */
+.get-in-touch-area.tmp-section-gapTop {
+  padding-bottom: var(--section-space);
+}
+/* "Education" lives inside the experience section; give it the same gap as a new section */
+.exp-timeline-area + .custom-title {
+  margin-top: var(--section-space);
+}
+/* Mobile carousels: less padding under the cards so the gap after them matches */
+@media only screen and (max-width: 767px) {
+  .m-carousel {
+    padding-bottom: 12px !important;
+  }
+  .m-dots {
+    margin-top: 2px !important;
+  }
+}
+
+/*===============================
   Compact footer on mobile
   ===============================*/
 @media only screen and (max-width: 767px) {

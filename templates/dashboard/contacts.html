@@ -3,15 +3,18 @@
 {% block title %}Contacts - Dashboard{% endblock %}
 
 {% block content %}
-<div class="header">
-    <h1>Contact Submissions</h1>
-    <span class="badge badge-success">{{ contacts|length }} Total</span>
+<div class="d-header">
+    <div>
+        <h1>Contact Submissions</h1>
+        <p>Tap a message to read it in full.</p>
+    </div>
+    <span class="d-pill"><i class="fa-solid fa-inbox"></i>{{ contacts|length }} Total</span>
 </div>
 
-<div class="content">
+<section class="d-panel">
     {% if contacts %}
-    <div class="table-container">
-        <table>
+    <div class="d-table-wrap">
+        <table class="d-table">
             <thead>
                 <tr>
                     <th>#</th>
@@ -20,29 +23,46 @@
                     <th>Phone</th>
                     <th>Subject</th>
                     <th>Message</th>
-                    <th>Submitted At</th>
+                    <th>Submitted</th>
                 </tr>
             </thead>
             <tbody>
                 {% for contact in contacts %}
                 <tr>
-                    <td>{{ forloop.counter }}</td>
-                    <td>{{ contact.name }}</td>
-                    <td><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></td>
-                    <td><a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></td>
-                    <td>{{ contact.subject|default:"-" }}</td>
-                    <td>{{ contact.message|truncatewords:10 }}</td>
-                    <td>{{ contact.submitted_at|date:"M d, Y H:i" }}</td>
+                    <td class="d-num" data-label="#">{{ forloop.counter }}</td>
+                    <td class="d-cell-person" data-label="Name">
+                        <div class="d-person">
+                            <span class="d-avatar">{{ contact.name|default:"?"|slice:":1" }}</span>
+                            <span class="d-person__name">{{ contact.name|default:"Anonymous" }}</span>
+                        </div>
+                    </td>
+                    <td data-label="Email"><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></td>
+                    <td data-label="Phone" class="d-nowrap">
+                        {% if contact.phone %}<a href="tel:{{ contact.phone }}">{{ contact.phone }}</a>{% else %}<span class="d-muted">-</span>{% endif %}
+                    </td>
+                    <td data-label="Subject">{{ contact.subject|default:"-" }}</td>
+                    <td class="d-cell-message" data-label="Message">
+                        {% if contact.message %}
+                        <details class="d-msg">
+                            <summary>{{ contact.message|truncatewords:10 }}{% if contact.message|wordcount > 10 %}<span class="d-more">Read more</span>{% endif %}</summary>
+                            {% if contact.message|wordcount > 10 %}<div class="d-msg__full">{{ contact.message }}</div>{% endif %}
+                        </details>
+                        {% else %}
+                        <span class="d-muted">-</span>
+                        {% endif %}
+                    </td>
+                    <td data-label="Submitted" class="d-muted d-nowrap">{{ contact.submitted_at|date:"M d, Y H:i" }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
     {% else %}
-    <div class="empty-state">
+    <div class="d-empty">
+        <span class="d-empty__icon"><i class="fa-regular fa-envelope-open"></i></span>
         <h3>No contacts yet</h3>
         <p>Contact submissions will appear here.</p>
     </div>
     {% endif %}
-</div>
+</section>
 {% endblock %}

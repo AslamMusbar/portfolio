@@ -13,6 +13,26 @@
     });
   });
 
+  // "Show more" toggle for cards with more than 2 points (button is only visible on phones via CSS).
+  timeline.querySelectorAll(".exp-card").forEach(function (card) {
+    var list = card.querySelector(".exp-card__points");
+    if (!list || list.children.length <= 2) return;
+    var extra = list.children.length - 2;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "exp-card__more";
+    btn.setAttribute("aria-expanded", "false");
+    var label = "Show " + extra + " more";
+    btn.innerHTML = '<span>' + label + '</span><i class="fa-solid fa-chevron-down"></i>';
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var open = card.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.querySelector("span").textContent = open ? "Show less" : label;
+    });
+    list.insertAdjacentElement("afterend", btn);
+  });
+
   // Reveal cards as they enter the viewport.
   if (!reduceMotion && "IntersectionObserver" in window) {
     timeline.classList.add("exp-js");

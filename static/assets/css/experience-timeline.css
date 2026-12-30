@@ -86,7 +86,8 @@
 .exp-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  /* minmax(0, …) stops long content (e.g. the tag row) from stretching the card past the screen */
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 32px;
   align-items: center;
   padding: 32px;
@@ -117,6 +118,12 @@
 .exp-card__body {
   position: relative;
   z-index: 1;
+  min-width: 0;
+}
+.exp-timeline,
+.exp-item,
+.exp-card {
+  max-width: 100%;
 }
 
 /* Card header: logo + badges */
@@ -357,7 +364,7 @@ body.tmp-white-version .exp-item__dot {
 /* Responsive */
 @media only screen and (max-width: 991px) {
   .exp-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding: 24px;
   }
@@ -388,6 +395,134 @@ body.tmp-white-version .exp-item__dot {
   }
   .exp-card__logo {
     height: 48px;
+  }
+}
+
+/* Compact cards on phones (<768px) */
+.exp-card__more {
+  display: none;
+}
+@media only screen and (max-width: 767px) {
+  .exp-timeline-area {
+    margin-top: 32px;
+  }
+  /* Narrow timeline gutter so the cards get the full width */
+  .exp-timeline {
+    padding-left: 26px;
+  }
+  .exp-timeline__line {
+    left: 6px;
+  }
+  .exp-item__dot {
+    left: -26px;
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+    box-shadow: 0 0 0 4px rgba(255, 1, 79, 0.12);
+  }
+  /* No lift on tap (it made the card jump) */
+  .exp-card:hover {
+    transform: none;
+  }
+  .exp-item {
+    margin-bottom: 22px;
+  }
+  .exp-card {
+    gap: 14px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  /* Slim banner instead of a tall image */
+  .exp-card__media {
+    aspect-ratio: 21 / 8;
+    border-radius: 12px;
+  }
+  .exp-card__media img {
+    object-position: top center;
+  }
+  .exp-card__visit {
+    display: none;
+  }
+  .exp-card__head {
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+  .exp-card__logo {
+    height: 40px;
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+  .exp-card__badge,
+  .exp-card__period {
+    font-size: 12px;
+    padding: 2px 10px;
+  }
+  .exp-card__company {
+    font-size: 21px;
+  }
+  .exp-card__role {
+    margin: 2px 0 10px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .exp-card__points {
+    margin-bottom: 10px;
+  }
+  .exp-card__points li {
+    margin-bottom: 6px;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .exp-card__points li::before {
+    top: 8px;
+    width: 7px;
+    height: 7px;
+  }
+  /* Show only the first 2 points until "Show more" is tapped */
+  .exp-card:not(.is-expanded) .exp-card__points li:nth-child(n + 3) {
+    display: none;
+  }
+  .exp-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font-family: var(--font-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .exp-card__more i {
+    transition: transform 0.3s ease;
+  }
+  .exp-card.is-expanded .exp-card__more i {
+    transform: rotate(180deg);
+  }
+  /* Tags in one swipeable row */
+  .exp-card__tags {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-right: -16px;
+    padding-right: 16px;
+    padding-bottom: 2px;
+  }
+  .exp-card__tags::-webkit-scrollbar {
+    display: none;
+  }
+  .exp-card__tags li {
+    flex: 0 0 auto;
+    padding: 3px 10px;
+    font-size: 12px;
+  }
+  .exp-item__dot {
+    top: 20px;
   }
 }
 
