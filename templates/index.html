@@ -520,7 +520,74 @@
 
 
 
-</body>
+<!-- Floating "Explore Space" shortcut (draggable, dismissible) -->
+<div id="space-fab" style="display:none">
+    <a href="{% url 'explorespace' %}" class="space-fab-link" aria-label="Explore space" title="Explore space (drag to move)" draggable="false">
+        <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+            <circle cx="32" cy="32" r="12" fill="#ffb932"/>
+            <ellipse cx="32" cy="32" rx="26" ry="9" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-25 32 32)"/>
+            <circle cx="54" cy="22" r="3.5" fill="#7fb2ff"/>
+        </svg>
+    </a>
+    <button type="button" class="space-fab-close" aria-label="Remove this shortcut" title="Remove">&times;</button>
+</div>
+<style>
+    #space-fab { position: fixed; left: 10px; top: 60%; z-index: 9999; width: 44px; height: 44px; touch-action: none; user-select: none; -webkit-user-select: none;
+        transition: left .25s ease, top .25s ease; opacity: .92; }
+    #space-fab.dragging { transition: none; opacity: 1; cursor: grabbing; }
+    #space-fab .space-fab-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #2a3a7a, #0a0e24); border: 1px solid rgba(127,178,255,.5);
+        box-shadow: 0 4px 14px rgba(0,0,0,.45), 0 0 12px rgba(127,178,255,.35); cursor: grab; -webkit-user-drag: none; }
+    #space-fab .space-fab-close { position: absolute; top: -7px; right: -7px; width: 18px; height: 18px; padding: 0; line-height: 16px; font-size: 13px; text-align: center;
+        color: #fff; background: #333; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; cursor: pointer; }
+</style>
+<script>
+    (function () {
+        var fab = document.getElementById('space-fab'), key = 'spaceFabDismissed', posKey = 'spaceFabPos';
+        try { if (localStorage.getItem(key) === '1') return; } catch (e) {}
+        var M = 10, S = 44;
+        function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+        function place(x, y) {
+            fab.style.left = clamp(x, M, innerWidth - S - M) + 'px';
+            fab.style.top = clamp(y, M, innerHeight - S - M) + 'px';
+        }
+        function save() { try { localStorage.setItem(posKey, JSON.stringify({ x: parseFloat(fab.style.left) / innerWidth, y: parseFloat(fab.style.top) / innerHeight })); } catch (e) {} }
+        var saved = null; try { saved = JSON.parse(localStorage.getItem(posKey)); } catch (e) {}
+        fab.style.display = '';
+        if (saved) place(saved.x * innerWidth, saved.y * innerHeight); else place(M, innerHeight * 0.6);
+
+        var sx, sy, ox, oy, moved = false, active = false;
+        fab.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('.space-fab-close')) return;
+            active = true; moved = false; sx = e.clientX; sy = e.clientY;
+            ox = parseFloat(fab.style.left); oy = parseFloat(fab.style.top);
+            fab.setPointerCapture(e.pointerId);
+        });
+        fab.addEventListener('pointermove', function (e) {
+            if (!active) return;
+            var dx = e.clientX - sx, dy = e.clientY - sy;
+            if (!moved && Math.hypot(dx, dy) > 6) { moved = true; fab.classList.add('dragging'); }
+            if (moved) place(ox + dx, oy + dy);
+        });
+        function end() {
+            if (!active) return; active = false;
+            fab.classList.remove('dragging');
+            if (moved) { // snap to nearest side edge
+                var x = parseFloat(fab.style.left);
+                place(x + S / 2 < innerWidth / 2 ? M : innerWidth - S - M, parseFloat(fab.style.top));
+                save();
+            }
+        }
+        fab.addEventListener('pointerup', end);
+        fab.addEventListener('pointercancel', end);
+        fab.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+        addEventListener('resize', function () { place(parseFloat(fab.style.left), parseFloat(fab.style.top)); });
+        fab.querySelector('.space-fab-close').addEventListener('click', function () {
+            fab.remove();
+            try { localStorage.setItem(key, '1'); } catch (e) {}
+        });
+    })();
+</script></body>
 
 
 <!-- Mirrored from inversweb.com/product/html/reeni/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 29 Apr 2025 17:50:45 GMT -->
