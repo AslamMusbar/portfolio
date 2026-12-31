@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Freelance Projects by Aslam Musbar M — Websites Built for Clients{% endblock %}
+{% block meta_description %}Freelance websites designed and developed by Aslam Musbar M, including the Jeyachandra Hospital website — responsive, SEO-ready and built with Django and Python.{% endblock %}
+{% block og_title %}Freelance Projects — Aslam Musbar M{% endblock %}
+{% block og_description %}Client websites designed and developed by Aslam Musbar M, Software Engineer & Full Stack Developer.{% endblock %}
+{% block content %}
+
+    <!-- Breadcrumb Area Start -->
+    <div class="breadcrumb-area breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inner text-center">
+                        <h1 class="title split-collab">Freelance</h1>
+                        <ul class="page-list">
+                            <li class="tmp-breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+                            <li class="icon"><i class="fa-solid fa-angle-right"></i></li>
+                            <li class="tmp-breadcrumb-item active">Freelance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Area End -->
+
+    <!-- Freelance Projects Start -->
+    <section class="fl-section tmp-section-gap">
+        <div class="container">
+            <div class="section-head mb--50">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">Freelance Work</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Websites I've Built for Clients</h2>
+                <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">
+                    Alongside my full-time role, I design and develop websites for businesses — from planning and
+                    design to development, SEO and going live. Here is the work I've delivered.
+                </p>
+            </div>
+
+            {% for p in projects %}
+            <article class="fl-project tmp-scroll-trigger tmp-fade-in animation-order-1">
+                <!-- Cover -->
+                <a class="fl-cover{% if not p.cover %} fl-cover--brand{% endif %}" href="{{ p.url }}" target="_blank" rel="noopener">
+                    {% if p.cover %}
+                    <img src="{% static p.cover %}" alt="{{ p.name }}" loading="lazy">
+                    {% else %}
+                    <span class="fl-cover__glow" aria-hidden="true"></span>
+                    <img class="fl-cover__hero-logo" src="{% static p.logo %}" alt="{{ p.name }}" loading="lazy">
+                    <span class="fl-cover__wordmark">{{ p.name }}</span>
+                    {% endif %}
+                    <span class="fl-cover__shade"></span>
+                    <span class="fl-live"><span class="fl-live__dot"></span>Live</span>
+                    {% if p.cover %}
+                    <span class="fl-cover__brand">
+                        <img src="{% static p.logo %}" alt="{{ p.name }} logo">
+                    </span>
+                    {% endif %}
+                    <span class="fl-cover__visit">Visit {{ p.domain }} <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+
+                <!-- Details -->
+                <div class="fl-body">
+                    <div class="fl-meta">
+                        <span class="fl-chip"><i class="fa-solid {{ p.icon|default:'fa-globe' }}"></i>{{ p.category }}</span>
+                        {% if p.location %}<span class="fl-chip fl-chip--muted"><i class="fa-solid fa-location-dot"></i>{{ p.location }}</span>{% endif %}
+                        <span class="fl-chip fl-chip--muted"><i class="fa-solid fa-globe"></i>{{ p.domain }}</span>
+                    </div>
+                    <h3 class="fl-title"><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a></h3>
+                    <p class="fl-summary">{{ p.summary }}</p>
+
+                    <div class="fl-stats">
+                        {% for s in p.stats %}
+                        <div class="fl-stat">
+                            <span class="fl-stat__value">{{ s.value }}</span>
+                            <span class="fl-stat__label">{{ s.label }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <h4 class="fl-subhead">What I built</h4>
+                    <ul class="fl-points">
+                        {% for h in p.highlights %}
+                        <li><i class="fa-solid fa-circle-check"></i><span>{{ h }}</span></li>
+                        {% endfor %}
+                    </ul>
+
+                    <ul class="fl-tags">
+                        {% for t in p.tags %}<li>{{ t }}</li>{% endfor %}
+                    </ul>
+
+                    {% if p.gallery %}
+                    <div class="fl-gallery">
+                        {% for g in p.gallery %}
+                        <figure class="fl-shot">
+                            <img src="{% static g.src %}" alt="{{ g.alt }}" loading="lazy">
+                            <figcaption>{{ g.alt }}</figcaption>
+                        </figure>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="fl-actions">
+                        <a class="fl-btn fl-btn--primary" href="{{ p.url }}" target="_blank" rel="noopener">
+                            Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a class="fl-btn fl-btn--ghost" href="{% url 'contact' %}">
+                            Start a similar project <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- Freelance Projects End -->
+
+    <!-- Hire Me CTA Start -->
+    <section class="fl-section fl-cta-wrap">
+        <div class="container">
+            <div class="fl-cta tmp-scroll-trigger tmp-fade-in animation-order-1">
+                <div class="fl-cta__text">
+                    <span class="subtitle">Available for freelance</span>
+                    <h2>Have a project in mind?</h2>
+                    <p>Hospitals, clinics, schools, shops or startups — I can build a fast, modern website that works on every device.</p>
+                </div>
+                <div class="fl-cta__actions">
+                    <a class="fl-btn fl-btn--primary" href="https://wa.me/918220035475?text={{ 'Hi Aslam, I saw your freelance work and would like to discuss a website project.'|urlencode }}" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    <a class="fl-btn fl-btn--ghost" href="{% url 'contact' %}">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Hire Me CTA End -->
+
+{% endblock %}

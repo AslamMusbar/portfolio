@@ -31,6 +31,81 @@ def privacy(request):
     return render(request, "privacy.html")
 
 
+# Freelance projects shown on /freelance/. Add a new dict here to showcase another project.
+FREELANCE_PROJECTS = [
+    {
+        "name": "Jeyachandra Hospital",
+        "url": "https://jeyachandrahospital.com/",
+        "domain": "jeyachandrahospital.com",
+        "category": "Healthcare Website",
+        "icon": "fa-briefcase-medical",
+        "location": "Authoor, Thoothukudi, Tamil Nadu",
+        "logo": "assets/images/freelance/jeyachandra/logo.png",
+        "cover": "assets/images/freelance/jeyachandra/cover.jpg",
+        "summary": (
+            "A complete website for a multispeciality hospital serving Authoor and Thoothukudi since 1999. "
+            "It presents the hospital's 24/7 emergency care, specialist doctors, services and facilities, "
+            "and makes it easy for patients to call or book an appointment."
+        ),
+        "highlights": [
+            "Hero section with key trust signals: 24/7 emergency, 100+ specialists and 25+ years of service",
+            "Medical services and specialist doctor profiles with photos and qualifications",
+            "Infrastructure gallery: operation theatre, laboratory, scan room, pharmacy and wards",
+            "Patient testimonials and an FAQ covering location, timings, services and emergencies",
+            "One-tap call buttons for appointments and emergencies",
+            "SEO-ready pages with meta tags and social sharing previews",
+            "Fully responsive layout for mobile, tablet and desktop",
+        ],
+        "stats": [
+            {"value": "24/7", "label": "Emergency info"},
+            {"value": "100+", "label": "Specialists listed"},
+            {"value": "25+", "label": "Years of service"},
+        ],
+        "tags": ["Django", "Python", "HTML5", "CSS3", "JavaScript", "Responsive", "SEO"],
+        "gallery": [
+            {"src": "assets/images/freelance/jeyachandra/operation-theatre.jpg", "alt": "Operation theatre"},
+            {"src": "assets/images/freelance/jeyachandra/lab.jpg", "alt": "Computerised laboratory"},
+            {"src": "assets/images/freelance/jeyachandra/ward.jpg", "alt": "Inpatient ward"},
+        ],
+    },
+    {
+        "name": "A3 Corp",
+        "url": "https://a3-corp.alwaysdata.net/",
+        "domain": "a3-corp.alwaysdata.net",
+        "category": "Company Website",
+        "icon": "fa-building",
+        "location": "",
+        "logo": "assets/images/freelance/a3corp/logo.jpg",
+        "cover": "",  # no screenshot yet: the page shows a branded cover with the logo
+        "summary": (
+            "The company website for A3 Corp, a technology company offering web development, mobile apps, "
+            "AI & ML, digital marketing, cloud and cybersecurity services. Designed as a premium, "
+            "animation-rich experience that presents the brand, its services and its client work."
+        ),
+        "highlights": [
+            "Bold hero section with animated counters for clients, projects, years and experts",
+            "Continuously scrolling service ticker and six detailed service cards",
+            "\"Who We Are\" and \"Meet the Founder\" sections that tell the brand story",
+            "Four-step process timeline: Discover, Design, Develop, Deploy",
+            "Client portfolio showcase featuring the Jeyachandra Hospital project",
+            "Scroll-triggered animations built with GSAP ScrollTrigger and AOS",
+            "Responsive Bootstrap 5 layout for mobile, tablet and desktop",
+        ],
+        "stats": [
+            {"value": "6", "label": "Services showcased"},
+            {"value": "4", "label": "Step process"},
+            {"value": "2022", "label": "Since"},
+        ],
+        "tags": ["Django", "Bootstrap 5", "GSAP", "AOS", "JavaScript", "HTML5", "CSS3"],
+        "gallery": [],
+    },
+]
+
+
+def freelance(request):
+    return render(request, "freelance.html", {"projects": FREELANCE_PROJECTS})
+
+
 @csrf_exempt
 def contact_submit(request):
     if request.method == "POST":
@@ -98,6 +173,7 @@ def sitemap(request):
         {"name": "index", "priority": "1.0", "changefreq": "weekly"},
         {"name": "about", "priority": "0.8", "changefreq": "monthly"},
         {"name": "project", "priority": "0.8", "changefreq": "monthly"},
+        {"name": "freelance", "priority": "0.8", "changefreq": "monthly"},
         {"name": "gallery", "priority": "0.6", "changefreq": "monthly"},
         {"name": "contact", "priority": "0.7", "changefreq": "yearly"},
         {"name": "terms", "priority": "0.3", "changefreq": "yearly"},
