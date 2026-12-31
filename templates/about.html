@@ -4,23 +4,8 @@
 {% block meta_description %}Learn about Aslam Musbar M, a Software Engineer and Full Stack Developer from Chennai with an M.Sc in Computer Science and 2 years of experience at Thaagam Foundation building Django, Python, and React applications.{% endblock %}
 {% block content %}
 
-    <!-- Breadcrumb Area Start -->
-    <div class="breadcrumb-area breadcrumb-bg">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="breadcrumb-inner text-center">
-                        <h1 class="title split-collab">About Me</h1>
-                        <ul class="page-list">
-                            <li class="tmp-breadcrumb-item"><a href="https://inversweb.com/">Home</a></li>
-                            <li class="icon"><i class="fa-solid fa-angle-right"></i></li>
-                            <li class="tmp-breadcrumb-item active">About Me</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div class="page-top-space" aria-hidden="true"></div>
+    <h1 class="visually-hidden">About Me</h1>
 
     <!-- tmp skill area start -->
     <div class="tmp-skill-area tmp-section-gapTop">
@@ -218,31 +203,8 @@
                     </div>
                 </div>
             </div>
-            <div class="experiences-wrapper">
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="experiences-wrap-left-content">
-                            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Experiences <span><img
-                            src="{% static 'assets/images/custom-line/custom-line.png' %}" alt="custom-line"></span></h2>
-
-                            <div class="experience-content tmp-scroll-trigger tmp-fade-in animation-order-1">
-                                <p class="ex-subtitle">experience</p>
-                                <h2 class="ex-name"><a href="https://thaagam.org/">Thaagam Foundation (2 Years)</a></h2>
-                                <h3 class="ex-title">Full Stack Developer</h3>
-                                <p class="ex-para">Contributed to the end-to-end development of donation platforms, volunteer systems, and campaign pages. Implemented features such as cause recommendations, dynamic content rendering, and secure form handling using Django, Python, HTML, CSS, and JavaScript. Focused on improving user experience and backend efficiency to support real-time donation tracking and campaign management.</p>
-                            </div>
-
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="experiences-wrap-right-content">
-                            <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="{% static 'assets/images/a_mine/img_1.png' %}" alt="expert-img">
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {% include 'partials/experience_timeline.html' %}
         </div>
     </section>
     <!-- Tpm Education Experience Area End -->
-    <!-- Breadcrumb Area End -->
     {% endblock %}

@@ -41,7 +41,7 @@ FREELANCE_PROJECTS = [
         "icon": "fa-briefcase-medical",
         "location": "Authoor, Thoothukudi, Tamil Nadu",
         "logo": "assets/images/freelance/jeyachandra/logo.png",
-        "cover": "assets/images/freelance/jeyachandra/cover.jpg",
+        "cover": "assets/images/freelance/jeyachandra/screenshot.jpg",
         "summary": (
             "A complete website for a multispeciality hospital serving Authoor and Thoothukudi since 1999. "
             "It presents the hospital's 24/7 emergency care, specialist doctors, services and facilities, "
@@ -76,7 +76,7 @@ FREELANCE_PROJECTS = [
         "icon": "fa-building",
         "location": "",
         "logo": "assets/images/freelance/a3corp/logo.jpg",
-        "cover": "",  # no screenshot yet: the page shows a branded cover with the logo
+        "cover": "assets/images/freelance/a3corp/screenshot.jpg",  # leave "" to show the branded logo cover
         "summary": (
             "The company website for A3 Corp, a technology company offering web development, mobile apps, "
             "AI & ML, digital marketing, cloud and cybersecurity services. Designed as a premium, "
@@ -102,8 +102,23 @@ FREELANCE_PROJECTS = [
 ]
 
 
+WHATSAPP_NUMBER = "918220035475"  # receives "Start a similar project" enquiries
+
+
+def _whatsapp_link(message):
+    from urllib.parse import quote
+    return f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(message)}"
+
+
 def freelance(request):
-    return render(request, "freelance.html", {"projects": FREELANCE_PROJECTS})
+    projects = []
+    for p in FREELANCE_PROJECTS:
+        message = (
+            f"Hi Aslam, I saw the {p['name']} project ({p['url']}) on your portfolio "
+            f"and I'd like a similar {p['category'].lower()} built for me. Can we discuss?"
+        )
+        projects.append({**p, "whatsapp_url": _whatsapp_link(message)})
+    return render(request, "freelance.html", {"projects": projects})
 
 
 @csrf_exempt

@@ -268,6 +268,36 @@
 }
 
 /*===============================
+  Pages without the title banner (About, Contact, Projects)
+  Small spacer so content clears the transparent header.
+  ===============================*/
+.page-top-space {
+  height: 60px;
+}
+@media only screen and (max-width: 991px) {
+  .page-top-space {
+    height: 50px;
+  }
+}
+@media only screen and (max-width: 575px) {
+  .page-top-space {
+    height: 40px;
+  }
+}
+/* Keeps the page <h1> for SEO / screen readers without showing it */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/*===============================
   Equal spacing between homepage sections
   ===============================*/
 :root {

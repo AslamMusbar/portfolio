@@ -6,33 +6,14 @@
 {% block og_description %}Client websites designed and developed by Aslam Musbar M, Software Engineer & Full Stack Developer.{% endblock %}
 {% block content %}
 
-    <!-- Breadcrumb Area Start -->
-    <div class="breadcrumb-area breadcrumb-bg">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="breadcrumb-inner text-center">
-                        <h1 class="title split-collab">Freelance</h1>
-                        <ul class="page-list">
-                            <li class="tmp-breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
-                            <li class="icon"><i class="fa-solid fa-angle-right"></i></li>
-                            <li class="tmp-breadcrumb-item active">Freelance</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Breadcrumb Area End -->
-
     <!-- Freelance Projects Start -->
-    <section class="fl-section tmp-section-gap">
+    <section class="fl-section fl-section--first tmp-section-gap">
         <div class="container">
             <div class="section-head mb--50">
                 <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
                     <span class="subtitle">Freelance Work</span>
                 </div>
-                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Websites I've Built for Clients</h2>
+                <h1 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Websites I've Built for Clients</h1>
                 <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">
                     Alongside my full-time role, I design and develop websites for businesses — from planning and
                     design to development, SEO and going live. Here is the work I've delivered.
@@ -105,8 +86,8 @@
                         <a class="fl-btn fl-btn--primary" href="{{ p.url }}" target="_blank" rel="noopener">
                             Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
-                        <a class="fl-btn fl-btn--ghost" href="{% url 'contact' %}">
-                            Start a similar project <i class="fa-solid fa-arrow-right"></i>
+                        <a class="fl-btn fl-btn--ghost" href="{{ p.whatsapp_url }}" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-whatsapp"></i> Start a similar project
                         </a>
                     </div>
                 </div>

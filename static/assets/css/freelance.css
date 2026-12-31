@@ -4,6 +4,20 @@
 .fl-section {
   position: relative;
 }
+/* First section sits right under the transparent header (no breadcrumb banner) */
+.fl-section--first.tmp-section-gap {
+  padding-top: 170px;
+}
+@media only screen and (max-width: 991px) {
+  .fl-section--first.tmp-section-gap {
+    padding-top: 140px;
+  }
+}
+@media only screen and (max-width: 575px) {
+  .fl-section--first.tmp-section-gap {
+    padding-top: 120px;
+  }
+}
 
 /* ---------- Project card ---------- */
 .fl-project {
@@ -27,7 +41,7 @@
   position: sticky;
   top: 110px;
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10; /* matches the 1440x900 website screenshots */
   border-radius: 18px;
   overflow: hidden;
   isolation: isolate;
@@ -36,6 +50,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .fl-cover__shade {
