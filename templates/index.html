@@ -544,7 +544,6 @@
 <script>
     (function () {
         var fab = document.getElementById('space-fab'), key = 'spaceFabDismissed', posKey = 'spaceFabPos';
-        try { if (localStorage.getItem(key) === '1') return; } catch (e) {}
         var M = 10, S = 44;
         function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
         function place(x, y) {
@@ -561,12 +560,11 @@
             if (e.target.closest('.space-fab-close')) return;
             active = true; moved = false; sx = e.clientX; sy = e.clientY;
             ox = parseFloat(fab.style.left); oy = parseFloat(fab.style.top);
-            fab.setPointerCapture(e.pointerId);
         });
         fab.addEventListener('pointermove', function (e) {
             if (!active) return;
             var dx = e.clientX - sx, dy = e.clientY - sy;
-            if (!moved && Math.hypot(dx, dy) > 6) { moved = true; fab.classList.add('dragging'); }
+            if (!moved && Math.hypot(dx, dy) > 6) { moved = true; fab.classList.add('dragging'); try { fab.setPointerCapture(e.pointerId); } catch (err) {} }
             if (moved) place(ox + dx, oy + dy);
         });
         function end() {
@@ -584,7 +582,6 @@
         addEventListener('resize', function () { place(parseFloat(fab.style.left), parseFloat(fab.style.top)); });
         fab.querySelector('.space-fab-close').addEventListener('click', function () {
             fab.remove();
-            try { localStorage.setItem(key, '1'); } catch (e) {}
         });
     })();
 </script></body>
